@@ -1,0 +1,119 @@
+/* Reset basics */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #f4f6f9;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Container split */
+.container {
+  width: 900px;
+  height: 520px;
+  display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Left side (image) */
+.left-panel {
+  flex: 1;
+  background: url('https://www.shutterstock.com/image-vector/train-ticket-booking-through-mobile-260nw-2251245811.jpg') no-repeat center;
+  background-size: cover;
+}
+
+/* Right side (forms with modern background) */
+.right-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px;
+  background: linear-gradient(135deg, #ffffff 0%, #fef6f2 100%);
+}
+
+/* Heading */
+.right-panel h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Form fields */
+form input {
+  margin-bottom: 15px;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  background: #fff;
+}
+
+form input:focus {
+  border-color: #ff7b54;
+  outline: none;
+  box-shadow: 0 0 6px rgba(255, 123, 84, 0.4);
+}
+
+/* Button */
+form button {
+  background: #ff7b54;
+  color: #fff;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background: #ff5722;
+}
+
+/* Links */
+form p {
+  margin-top: 12px;
+  font-size: 14px;
+  text-align: center;
+  color: #555;
+}
+
+form a {
+  color: #ff7b54;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+form a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    width: 90%;
+    height: auto;
+  }
+
+  .left-panel {
+    height: 200px;
+  }
+
+  .right-panel {
+    padding: 25px;
+  }
+}

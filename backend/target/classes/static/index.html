@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚆 Railway Reservation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🚆 Railway Reservation System</h1>
+
+    <!-- Train List -->
+    <section>
+      <h2>Available Trains</h2>
+      <button onclick="fetchTrains()">Load Trains</button>
+      <table id="train-list">
+        <thead>
+          <tr>
+            <th>Train Name</th>
+            <th>Source</th>
+            <th>Destination</th>
+            <th>Seats</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Train rows will be inserted dynamically -->
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Options -->
+    <section>
+      <h2>Options</h2>
+      <div class="options">
+        <button onclick="fetchSchedule()">Check Train Schedule</button>
+        <button onclick="fetchPassengers()">Display Passenger Details</button>
+        <button onclick="cancelTicket()">Cancel Ticket by ID</button>
+        <button onclick="fetchWaitingList()">View Waiting List</button>
+        <button onclick="logout()">Logout</button>
+      </div>
+      <div id="result"></div>
+    </section>
+
+    <!-- Add Train -->
+    <section>
+      <h2>Add Train</h2>
+      <form id="train-form">
+        <input type="text" id="name" placeholder="Train Name" required>
+        <input type="text" id="source" placeholder="Source" required>
+        <input type="text" id="destination" placeholder="Destination" required>
+        <input type="number" id="seats" placeholder="Seats" required>
+        <button type="submit">Add Train</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- App script -->
+  <script src="app.js"></script>
+</body>
+</html>
