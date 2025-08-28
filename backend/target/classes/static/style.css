@@ -8,10 +8,43 @@ body {
   line-height: 1.6;
 }
 
+/* Header */
+header {
+  background: #1565c0;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+nav ul li a:hover {
+  color: #ffd700;
+}
+
 /* Container */
 .container {
   width: 90%;
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 40px auto;
   padding: 30px;
   background: #ffffff;
@@ -20,22 +53,14 @@ body {
 }
 
 /* Headings */
-h1 {
-  text-align: center;
-  color: #1565c0;
-  margin-bottom: 30px;
-  font-weight: 700;
-  font-size: 2.4rem;
-}
-
 h2 {
   text-align: center;
   color: #1a5276;
   margin: 30px 0 18px;
-  font-size: 1.5rem;
-  border-bottom: 2px solid #3498db;
+  font-size: 1.8rem;
+  border-bottom: 3px solid #3498db;
   display: inline-block;
-  padding-bottom: 5px;
+  padding-bottom: 6px;
 }
 
 /* Buttons */
@@ -43,10 +68,10 @@ button {
   background: linear-gradient(135deg, #3498db, #2e86c1);
   color: white;
   border: none;
-  padding: 12px 20px;
+  padding: 16px 28px;
   cursor: pointer;
-  border-radius: 25px;
-  font-size: 14px;
+  border-radius: 30px;
+  font-size: 16px;
   font-weight: 600;
   transition: all 0.3s ease;
   box-shadow: 0px 4px 12px rgba(52, 152, 219, 0.2);
@@ -66,13 +91,13 @@ button:active {
 .options {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 20px;
   justify-content: center;
   margin: 20px 0;
 }
 
 .options button {
-  min-width: 180px;
+  min-width: 200px;
   text-align: center;
 }
 
@@ -80,18 +105,18 @@ button:active {
 form {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 16px;
   justify-content: center;
   margin-bottom: 20px;
 }
 
 form input {
   flex: 1;
-  min-width: 200px;
-  padding: 12px;
+  min-width: 250px;
+  padding: 16px;
   border: 1px solid #ccc;
-  border-radius: 10px;
-  font-size: 14px;
+  border-radius: 12px;
+  font-size: 16px;
   transition: border 0.3s ease, box-shadow 0.3s ease, transform 0.2s;
 }
 
@@ -114,15 +139,16 @@ table {
 }
 
 table th, table td {
-  padding: 14px;
+  padding: 18px;
   text-align: center;
   border-bottom: 1px solid #ddd;
+  font-size: 16px;
 }
 
 table th {
   background: #3498db;
   color: white;
-  font-size: 15px;
+  font-size: 17px;
 }
 
 table tr:hover {
@@ -131,13 +157,13 @@ table tr:hover {
 
 /* Result box */
 #result {
-  margin-top: 18px;
-  padding: 18px;
+  margin-top: 20px;
+  padding: 24px;
   background: #fdfdfd;
   border-left: 5px solid #3498db;
   border-radius: 10px;
   box-shadow: 0px 4px 12px rgba(0,0,0,0.08);
-  font-size: 15px;
+  font-size: 16px;
   color: #2c3e50;
   white-space: pre-wrap;
   transition: all 0.3s ease;
@@ -148,6 +174,15 @@ table tr:hover {
   transform: scale(1.01);
 }
 
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #1565c0;
+  color: white;
+  margin-top: 40px;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .container {
@@ -156,7 +191,7 @@ table tr:hover {
   }
 
   h1 {
-    font-size: 2rem;
+    font-size: 1.8rem;
   }
 
   form {
@@ -169,11 +204,11 @@ table tr:hover {
 
   .options {
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
   }
 
   table th, table td {
-    font-size: 13px;
-    padding: 10px;
+    font-size: 14px;
+    padding: 12px;
   }
 }

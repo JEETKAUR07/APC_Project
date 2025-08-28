@@ -10,15 +10,12 @@ import java.util.Optional;
 
 public interface BookingRepository extends JpaRepository<Booking, Long> {
 
-    // Find all bookings for a train
+    // Existing
     List<Booking> findByTrain(Train train);
-
-    // Find all bookings by passenger
     List<Booking> findByPassenger(Passenger passenger);
-
-    // Find booking for a passenger in a specific train
     Optional<Booking> findByPassengerAndTrain(Passenger passenger, Train train);
-
-    // Find all waiting list bookings for a train
     List<Booking> findByTrainAndStatus(Train train, Booking.Status status);
+
+    // NEW: earliest person on waiting list for a train
+    Optional<Booking> findFirstByTrainAndStatusOrderByBookingDateAsc(Train train, Booking.Status status);
 }

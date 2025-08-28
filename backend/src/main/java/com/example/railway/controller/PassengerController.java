@@ -2,13 +2,13 @@ package com.example.railway.controller;
 
 import com.example.railway.entity.Passenger;
 import com.example.railway.service.PassengerService;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/passengers")
+@CrossOrigin(origins = "http://localhost:5500") // allow frontend
 public class PassengerController {
 
     private final PassengerService passengerService;
@@ -17,25 +17,23 @@ public class PassengerController {
         this.passengerService = passengerService;
     }
 
-    // ✅ Get all passengers
     @GetMapping
-    public ResponseEntity<List<Passenger>> list() {
-        return ResponseEntity.ok(passengerService.list());
+    public List<Passenger> list() {
+        return passengerService.list();
     }
 
-    // ✅ Add new passenger
     @PostMapping
-    public ResponseEntity<Passenger> add(@RequestBody Passenger p) {
-        return ResponseEntity.ok(passengerService.add(p));
+    public Passenger add(@RequestBody Passenger p) {
+        return passengerService.add(p);
     }
 
-    // ✅ Get passenger by id
     @GetMapping("/{id}")
-    public ResponseEntity<Passenger> get(@PathVariable Long id) {
-        Passenger passenger = passengerService.get(id);
-        if (passenger == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(passenger);
+    public Passenger get(@PathVariable Long id) {
+        return passengerService.get(id);
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        passengerService.delete(id);
     }
 }

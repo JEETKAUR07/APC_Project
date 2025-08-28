@@ -9,7 +9,7 @@ import com.example.railway.repository.TrainRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.*;
+import java.util.List;
 
 @Service
 public class BookingService {
@@ -17,9 +17,6 @@ public class BookingService {
     private final BookingRepository bookingRepository;
     private final TrainRepository trainRepository;
     private final PassengerRepository passengerRepository;
-
-    // In-memory waiting list (per train)
-    private final Map<Long, Queue<Passenger>> waitingListMap = new HashMap<>();
 
     public BookingService(BookingRepository bookingRepository,
                           TrainRepository trainRepository,
@@ -29,21 +26,35 @@ public class BookingService {
         this.passengerRepository = passengerRepository;
     }
 
-    // Get all bookings
+    // ===== Queries =====
     public List<Booking> list() {
         return bookingRepository.findAll();
     }
 
-    // Book a ticket
-    @Transactional
-    public Booking book(Long trainId, Passenger passenger) {
-        Train train = trainRepository.findById(trainId)
-                .orElseThrow(() -> new RuntimeException("Train not found"));
+    public List<Booking> waitingList() {
+        // get all WAITING bookings across trains (simple approach)
+        return bookingRepository.findAll().stream()
+                .filter(b -> b.getStatus() == Booking.Status.WAITING)
+                .toList();
+    }
 
-        Passenger savedPassenger = passengerRepository.save(passenger);
+    // ===== Book by IDs (passenger already exists) =====
+    @Transactional
+    public Booking bookByIds(Long trainId, Long passengerId) {
+        Train train = trainRepository.findById(trainId)
+                .orElseThrow(() -> new RuntimeException("Train not found: " + trainId));
+
+        Passenger passenger = passengerRepository.findById(passengerId)
+                .orElseThrow(() -> new RuntimeException("Passenger not found: " + passengerId));
+
+        // prevent duplicate booking for same passenger & train
+        if (bookingRepository.findByPassengerAndTrain(passenger, train).isPresent()) {
+            throw new RuntimeException("Passenger already has a booking for this train.");
+        }
+
         Booking booking = new Booking();
-        booking.setPassenger(savedPassenger);
         booking.setTrain(train);
+        booking.setPassenger(passenger);
 
         if (train.getSeatsAvailable() > 0) {
             booking.setStatus(Booking.Status.BOOKED);
@@ -51,48 +62,61 @@ public class BookingService {
             trainRepository.save(train);
         } else {
             booking.setStatus(Booking.Status.WAITING);
-            waitingListMap.computeIfAbsent(trainId, k -> new LinkedList<>()).add(savedPassenger);
         }
 
         return bookingRepository.save(booking);
     }
 
-    // Cancel a booking
+    // ===== Book by creating a new passenger (legacy support) =====
     @Transactional
-    public Booking cancel(Long bookingId) {
-        Booking booking = bookingRepository.findById(bookingId)
-                .orElseThrow(() -> new RuntimeException("Booking not found"));
+    public Booking bookWithNewPassenger(Long trainId, Passenger passengerPayload) {
+        Train train = trainRepository.findById(trainId)
+                .orElseThrow(() -> new RuntimeException("Train not found: " + trainId));
 
-        Train train = booking.getTrain();
+        // Save new passenger (cascade also works, but explicit is clearer)
+        Passenger passenger = passengerRepository.save(passengerPayload);
 
-        // Mark as cancelled
-        booking.setStatus(Booking.Status.CANCELLED);
+        // prevent duplicates (unlikely for new passenger, still safe)
+        if (bookingRepository.findByPassengerAndTrain(passenger, train).isPresent()) {
+            throw new RuntimeException("Passenger already has a booking for this train.");
+        }
 
-        // If this was a confirmed seat, free it up
+        Booking booking = new Booking(train, passenger,
+                train.getSeatsAvailable() > 0 ? Booking.Status.BOOKED : Booking.Status.WAITING);
+
         if (booking.getStatus() == Booking.Status.BOOKED) {
-            Queue<Passenger> queue = waitingListMap.getOrDefault(train.getId(), new LinkedList<>());
-
-            if (!queue.isEmpty()) {
-                // Promote first in waiting list
-                Passenger promoted = queue.poll();
-                Booking promotedBooking = bookingRepository.findAll().stream()
-                        .filter(b -> b.getPassenger().getId().equals(promoted.getId()) && 
-                                     b.getTrain().getId().equals(train.getId()) && 
-                                     b.getStatus() == Booking.Status.WAITING)
-                        .findFirst()
-                        .orElse(null);
-
-                if (promotedBooking != null) {
-                    promotedBooking.setStatus(Booking.Status.BOOKED);
-                    bookingRepository.save(promotedBooking);
-                }
-            } else {
-                // No waiting, just free seat
-                train.setSeatsAvailable(train.getSeatsAvailable() + 1);
-                trainRepository.save(train);
-            }
+            train.setSeatsAvailable(train.getSeatsAvailable() - 1);
+            trainRepository.save(train);
         }
 
         return bookingRepository.save(booking);
+    }
+
+    // ===== Cancel booking (supports promotion) =====
+    @Transactional
+    public Booking cancel(Long bookingId) {
+        Booking booking = bookingRepository.findById(bookingId)
+                .orElseThrow(() -> new RuntimeException("Booking not found: " + bookingId));
+
+        Train train = booking.getTrain();
+        Booking.Status oldStatus = booking.getStatus();     // <-- capture before changing
+        booking.setStatus(Booking.Status.CANCELLED);
+        bookingRepository.save(booking);
+
+        if (oldStatus == Booking.Status.BOOKED) {
+            // promote earliest WAITING if any
+            bookingRepository.findFirstByTrainAndStatusOrderByBookingDateAsc(
+                            train, Booking.Status.WAITING)
+                    .ifPresentOrElse(waiting -> {
+                        waiting.setStatus(Booking.Status.BOOKED);
+                        bookingRepository.save(waiting);
+                    }, () -> {
+                        // nobody waiting -> free the seat
+                        train.setSeatsAvailable(train.getSeatsAvailable() + 1);
+                        trainRepository.save(train);
+                    });
+        }
+
+        return booking;
     }
 }

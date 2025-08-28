@@ -12,19 +12,15 @@ public class Passenger {
     private int age;
     private String gender;
 
-    @ManyToOne
-    @JoinColumn(name = "train_id") // foreign key
-    private Train train;
-
-    private String status; // BOOKED or WAITING
-
     public Passenger() {}
+
     public Passenger(String name, int age, String gender) {
         this.name = name;
         this.age = age;
         this.gender = gender;
     }
 
+    // ✅ Getters & Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
@@ -36,10 +32,4 @@ public class Passenger {
 
     public String getGender() { return gender; }
     public void setGender(String gender) { this.gender = gender; }
-
-    public Train getTrain() { return train; }
-    public void setTrain(Train train) { this.train = train; }
-
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
 }

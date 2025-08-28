@@ -1,13 +1,13 @@
 com\example\railway\service\TrainService.class
 com\example\railway\controller\TrainController.class
 com\example\railway\repository\BookingRepository.class
+com\example\railway\RailwayApplication.class
+com\example\railway\repository\TrainRepository.class
+com\example\railway\controller\PassengerController.class
 com\example\railway\service\BookingService.class
 com\example\railway\service\PassengerService.class
 com\example\railway\controller\BookingController.class
 com\example\railway\entity\Train.class
-com\example\railway\RailwayApplication.class
-com\example\railway\repository\TrainRepository.class
 com\example\railway\entity\Passenger.class
 com\example\railway\entity\Booking.class
 com\example\railway\repository\PassengerRepository.class
-com\example\railway\controller\PassengerController.class

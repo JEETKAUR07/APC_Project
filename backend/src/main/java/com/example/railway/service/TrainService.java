@@ -15,25 +15,27 @@ public class TrainService {
         this.trainRepository = trainRepository;
     }
 
+    // ===== CRUD =====
+
     // Get all trains
     public List<Train> list() {
         return trainRepository.findAll();
     }
 
-    // Add new train
+    // Add a train
     public Train add(Train t) {
         return trainRepository.save(t);
     }
 
-    // Get train by id (throws exception if not found)
+    // Get train by ID
     public Train get(Long id) {
         return trainRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Train not found with ID " + id));
     }
 
-    // Update train details
+    // Update existing train
     public Train update(Long id, Train updatedTrain) {
-        Train train = get(id); // throws exception if not found
+        Train train = get(id);
         train.setName(updatedTrain.getName());
         train.setSource(updatedTrain.getSource());
         train.setDestination(updatedTrain.getDestination());
@@ -41,7 +43,7 @@ public class TrainService {
         return trainRepository.save(train);
     }
 
-    // Delete train by id
+    // Delete train
     public void delete(Long id) {
         if (!trainRepository.existsById(id)) {
             throw new RuntimeException("Train not found with ID " + id);
@@ -49,8 +51,17 @@ public class TrainService {
         trainRepository.deleteById(id);
     }
 
-    // Search trains by source and destination
+    // ===== Search helpers =====
+
     public List<Train> search(String source, String destination) {
-        return trainRepository.findBySourceAndDestination(source, destination);
+        return trainRepository.findBySourceIgnoreCaseAndDestinationIgnoreCase(source, destination);
+    }
+
+    public List<Train> searchByName(String name) {
+        return trainRepository.findByNameContainingIgnoreCase(name);
+    }
+
+    public List<Train> availableTrains() {
+        return trainRepository.findBySeatsAvailableGreaterThan(0);
     }
 }
