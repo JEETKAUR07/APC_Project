@@ -15,53 +15,63 @@ public class TrainService {
         this.trainRepository = trainRepository;
     }
 
-    // ===== CRUD =====
-
-    // Get all trains
+    // List all trains
     public List<Train> list() {
         return trainRepository.findAll();
     }
 
-    // Add a train
-    public Train add(Train t) {
-        return trainRepository.save(t);
-    }
-
-    // Get train by ID
+    // Get train by id
     public Train get(Long id) {
         return trainRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Train not found with ID " + id));
+                .orElseThrow(() -> new RuntimeException("Train not found with id: " + id));
     }
 
-    // Update existing train
-    public Train update(Long id, Train updatedTrain) {
-        Train train = get(id);
-        train.setName(updatedTrain.getName());
-        train.setSource(updatedTrain.getSource());
-        train.setDestination(updatedTrain.getDestination());
-        train.setSeatsAvailable(updatedTrain.getSeatsAvailable());
+    // Add new train
+    public Train add(Train train) {
         return trainRepository.save(train);
+    }
+
+    // Update train
+    public Train update(Long id, Train updatedTrain) {
+        return trainRepository.findById(id).map(train -> {
+            train.setName(updatedTrain.getName());
+            train.setSource(updatedTrain.getSource());
+            train.setDestination(updatedTrain.getDestination());
+            train.setSeatsAvailable(updatedTrain.getSeatsAvailable());
+            return trainRepository.save(train);
+        }).orElseThrow(() -> new RuntimeException("Train not found with id: " + id));
     }
 
     // Delete train
     public void delete(Long id) {
-        if (!trainRepository.existsById(id)) {
-            throw new RuntimeException("Train not found with ID " + id);
-        }
         trainRepository.deleteById(id);
     }
 
-    // ===== Search helpers =====
-
+    // Search by route
     public List<Train> search(String source, String destination) {
         return trainRepository.findBySourceIgnoreCaseAndDestinationIgnoreCase(source, destination);
     }
 
+    // Search by name
     public List<Train> searchByName(String name) {
         return trainRepository.findByNameContainingIgnoreCase(name);
     }
 
+    // Get trains with available seats
     public List<Train> availableTrains() {
         return trainRepository.findBySeatsAvailableGreaterThan(0);
+    }
+
+    // ✅ Book a seat (reduce seats by 1)
+    public Train bookSeat(Long id) {
+        Train train = trainRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Train not found with id: " + id));
+
+        if (train.getSeatsAvailable() <= 0) {
+            throw new RuntimeException("No seats available for this train!");
+        }
+
+        train.setSeatsAvailable(train.getSeatsAvailable() - 1);
+        return trainRepository.save(train);
     }
 }

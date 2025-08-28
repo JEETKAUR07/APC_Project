@@ -38,14 +38,17 @@
         <tbody></tbody>
       </table>
 
-      <h3>Add Train</h3>
-      <form id="train-form">
-        <input type="text" id="name" placeholder="🚆 Train Name" required>
-        <input type="text" id="source" placeholder="📍 Source" required>
-        <input type="text" id="destination" placeholder="🏁 Destination" required>
-        <input type="number" id="seats" placeholder="💺 Seats" required>
-        <button type="submit">➕ Add Train</button>
-      </form>
+      <!-- Train form (only admin can see) -->
+      <div id="train-form-container" style="display:none;">
+        <h3>Add Train</h3>
+        <form id="train-form">
+          <input type="text" id="name" placeholder="🚆 Train Name" required>
+          <input type="text" id="source" placeholder="📍 Source" required>
+          <input type="text" id="destination" placeholder="🏁 Destination" required>
+          <input type="number" id="seats" placeholder="💺 Seats" required>
+          <button type="submit">➕ Add Train</button>
+        </form>
+      </div>
     </section>
 
     <!-- Passengers -->

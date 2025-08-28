@@ -20,31 +20,26 @@ public class TrainController {
 
     // ===== CRUD =====
 
-    // Get all trains
     @GetMapping
     public ResponseEntity<List<Train>> list() {
         return ResponseEntity.ok(trainService.list());
     }
 
-    // Get one train
     @GetMapping("/{id}")
     public ResponseEntity<Train> get(@PathVariable Long id) {
         return ResponseEntity.ok(trainService.get(id));
     }
 
-    // Add a new train
     @PostMapping
     public ResponseEntity<Train> add(@RequestBody Train train) {
         return ResponseEntity.ok(trainService.add(train));
     }
 
-    // Update train
     @PutMapping("/{id}")
     public ResponseEntity<Train> update(@PathVariable Long id, @RequestBody Train train) {
         return ResponseEntity.ok(trainService.update(id, train));
     }
 
-    // Delete train
     @DeleteMapping("/{id}")
     public ResponseEntity<String> delete(@PathVariable Long id) {
         trainService.delete(id);
@@ -53,7 +48,6 @@ public class TrainController {
 
     // ===== Search helpers =====
 
-    // Search by route
     @GetMapping("/search")
     public ResponseEntity<List<Train>> search(
             @RequestParam String source,
@@ -61,15 +55,21 @@ public class TrainController {
         return ResponseEntity.ok(trainService.search(source, destination));
     }
 
-    // Search by name
     @GetMapping("/name/{name}")
     public ResponseEntity<List<Train>> searchByName(@PathVariable String name) {
         return ResponseEntity.ok(trainService.searchByName(name));
     }
 
-    // Get only available trains
     @GetMapping("/available")
     public ResponseEntity<List<Train>> availableTrains() {
         return ResponseEntity.ok(trainService.availableTrains());
+    }
+
+    // ===== Booking =====
+
+    // ✅ Book a seat
+    @PostMapping("/{id}/book")
+    public ResponseEntity<Train> bookSeat(@PathVariable Long id) {
+        return ResponseEntity.ok(trainService.bookSeat(id));
     }
 }

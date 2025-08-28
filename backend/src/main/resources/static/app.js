@@ -7,6 +7,11 @@ function checkAuth() {
     const user = JSON.parse(localStorage.getItem("user"));
     if (user && document.getElementById("welcomeUser")) {
       document.getElementById("welcomeUser").textContent = "Welcome, " + user.name;
+
+      // ✅ Only show Add Train form if admin
+      if (user.role === "admin") {
+        document.getElementById("train-form-container").style.display = "block";
+      }
     }
   }
 }
@@ -46,19 +51,22 @@ async function fetchTrains() {
   }
 }
 
-// Add train
-document.getElementById("train-form").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const train = {
-    name: document.getElementById("name").value,
-    source: document.getElementById("source").value,
-    destination: document.getElementById("destination").value,
-    seatsAvailable: parseInt(document.getElementById("seats").value)
-  };
-  await fetch(TRAIN_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(train) });
-  fetchTrains();
-  e.target.reset();
-});
+// Add train (only admin can trigger this form)
+const trainForm = document.getElementById("train-form");
+if (trainForm) {
+  trainForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const train = {
+      name: document.getElementById("name").value,
+      source: document.getElementById("source").value,
+      destination: document.getElementById("destination").value,
+      seatsAvailable: parseInt(document.getElementById("seats").value)
+    };
+    await fetch(TRAIN_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(train) });
+    fetchTrains();
+    e.target.reset();
+  });
+}
 
 // ================= PASSENGERS =================
 async function fetchPassengers() {
