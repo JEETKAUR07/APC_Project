@@ -7,113 +7,156 @@
 }
 
 body {
-  background: #f4f6f9;
+  background: url("https://i.pinimg.com/1200x/b4/0f/64/b40f64090a4af58a5caa22a15b3403c3.jpg") no-repeat center center fixed;
+  background-size: cover;
+  background-color: #e3f2fd; 
+  filter: none;
   height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-/* Container split */
+/* Form headings */
+.right-panel h2 {
+  text-align: center;
+  margin-bottom: 8px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1565c0;
+  letter-spacing: 1px;
+}
+
+/* Subtitle text under heading */
+.form-subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 25px;
+  font-weight: 400;
+}
+
+/* Adjust switch text */
+.switch-text {
+  margin-top: 18px;
+  font-size: 14px;
+  text-align: center;
+  color: #444;
+}
+
+/* Container */
 .container {
-  width: 900px;
-  height: 520px;
+  width: 880px;
+  height: 540px;
   display: flex;
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(200, 220, 255, 0.5);
 }
 
 /* Left side (image) */
 .left-panel {
   flex: 1;
-  background: url('https://www.shutterstock.com/image-vector/train-ticket-booking-through-mobile-260nw-2251245811.jpg') no-repeat center;
+  background: url('https://i.pinimg.com/1200x/5d/7f/08/5d7f08711da3cb3cb5c611fb83a20bde.jpg') no-repeat center;
   background-size: cover;
+  filter: brightness(0.95);
 }
 
-/* Right side (forms with modern background) */
+/* Right side (forms) */
 .right-panel {
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 40px;
-  background: linear-gradient(135deg, #ffffff 0%, #fef6f2 100%);
+  padding: 45px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(18px);
+  border-left: 1px solid rgba(200, 220, 255, 0.4);
 }
 
 /* Heading */
 .right-panel h2 {
   text-align: center;
-  margin-bottom: 25px;
-  font-size: 22px;
-  font-weight: bold;
-  color: #333;
+  margin-bottom: 30px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1565c0;
+  letter-spacing: 1px;
 }
 
-/* Form fields */
+/* Input fields */
 form input {
-  margin-bottom: 15px;
-  padding: 12px 15px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border: 1px solid #cfd8dc;
+  border-radius: 10px;
   font-size: 15px;
   transition: all 0.3s ease;
   background: #fff;
+  width: 100%;
 }
 
 form input:focus {
-  border-color: #ff7b54;
+  border-color: #42a5f5;
   outline: none;
-  box-shadow: 0 0 6px rgba(255, 123, 84, 0.4);
+  box-shadow: 0 0 8px rgba(66, 165, 245, 0.4);
 }
 
-/* Button */
+/* Buttons */
 form button {
-  background: #ff7b54;
+  width: 100%;
+  background: linear-gradient(135deg, #64b5f6, #42a5f5);
   color: #fff;
-  padding: 12px;
+  padding: 14px;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
-  transition: 0.3s;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  margin-top: 5px;
 }
 
 form button:hover {
-  background: #ff5722;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(66, 165, 245, 0.4);
+  background: linear-gradient(135deg, #42a5f5, #1e88e5);
 }
 
 /* Links */
 form p {
-  margin-top: 12px;
+  margin-top: 15px;
   font-size: 14px;
   text-align: center;
-  color: #555;
+  color: #444;
 }
 
 form a {
-  color: #ff7b54;
+  color: #1e88e5;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 form a:hover {
   text-decoration: underline;
 }
 
-/* Responsive */
+/* Responsive layout */
 @media (max-width: 768px) {
   .container {
     flex-direction: column;
-    width: 90%;
+    width: 92%;
     height: auto;
   }
 
   .left-panel {
-    height: 200px;
+    height: 220px;
   }
 
   .right-panel {
-    padding: 25px;
+    padding: 30px;
   }
 }
