@@ -14,7 +14,6 @@ public class RailwayApplication {
         SpringApplication.run(RailwayApplication.class, args);
     }
 
-    // ✅ Preload trains on startup
     @Bean
     CommandLineRunner initDatabase(TrainRepository trainRepository) {
         return args -> {
@@ -27,3 +26,5 @@ public class RailwayApplication {
         };
     }
 }
+
+

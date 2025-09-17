@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = {"http://localhost:1134", "http://localhost:8080", "http://127.0.0.1:5500"})
+@CrossOrigin(origins = {"http://localhost:1134"})
 @RequestMapping("/api")
 public class BookingController {
 
